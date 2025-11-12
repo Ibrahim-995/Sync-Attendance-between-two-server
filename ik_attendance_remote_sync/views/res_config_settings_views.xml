@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit the base attendance settings -->
+    <record id="res_config_settings_view_form_inherit_attendance_remote" model="ir.ui.view">
+        <field name="name">res.config.settings.inherit.attendance.remote.sync</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add a new block inside the Attendances app -->
+            <xpath expr="//block[@name='overtime_settings']" position="after">
+                <block title="Remote Attendance Sync">
+                    <setting string="Remote Odoo Host">
+                        <field name="remote_host" placeholder="http://example.com"/>
+                    </setting>
+                    <setting string="Remote Database Name">
+                        <field name="remote_db" placeholder="odoo14_db"/>
+                    </setting>
+                    <setting string="Remote Username">
+                        <field name="remote_user" placeholder="admin"/>
+                    </setting>
+                    <setting string="Remote Password">
+                        <field name="remote_password" widget="password"/>
+                    </setting>
+                </block>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
